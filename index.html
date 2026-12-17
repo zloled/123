@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RIFTCORE — Arena FPS</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="score"></div>
+      <div id="feed"></div>
+      <div id="speed"></div>
+      <div id="cross"></div>
+      <div id="damage"></div>
+      <div id="notice"></div>
+      <div id="stats">
+        <b id="hp"></b><span id="armor"></span><strong id="weapon"></strong>
+      </div>
+    </div>
+    <main id="menu">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 56 40">
+            <path
+              fill="currentColor"
+              d="M0 39 15 1h40l-9 22-12 0 9 16H29L16 15h21l2-5H22L11 39Z"
+            /></svg
+          >ARENA FPS <small>V.0.1.0</small>
+        </div>
+        <div class="tools">
+          <button id="audio" aria-label="Звук"></button
+          ><button id="screen" aria-label="Полный экран"></button>
+        </div>
+      </header>
+      <section>
+        <h1>RIFTCORE</h1>
+        <div class="info">
+          <span>ДЕЗМАТЧ</span><i></i>3 БОТА<i></i>ДО 15 ФРАГОВ
+        </div>
+        <nav>
+          <button id="play">
+            <span
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M5 2v20l16-10Z"
+                  fill="currentColor"
+                  stroke="none"
+                /></svg
+              ><em>ИГРАТЬ</em></span
+            >
+          </button>
+          <button id="settings"><span>НАСТРОЙКИ</span></button>
+          <button id="keys"><span>УПРАВЛЕНИЕ</span></button>
+          <button id="quit" hidden><span>ЗАВЕРШИТЬ МАТЧ</span></button>
+        </nav>
+        <p id="error" role="alert"></p>
+      </section>
+      <footer>
+        <span class="locator"></span>АРЕНА 01 <b>/</b> <strong>КАРЬЕР</strong>
+      </footer>
+    </main>
+    <dialog id="panel">
+      <button aria-label="Закрыть" id="close">×</button>
+      <article id="options">
+        <h2>НАСТРОЙКИ</h2>
+        <label
+          >Режим<select id="practice">
+            <option value="0">Дезматч</option>
+            <option value="1">Тренировка без ботов</option>
+          </select></label
+        >
+        <label
+          >Чувствительность мыши<output></output
+          ><input id="sens" type="range" min="1" max="20"
+        /></label>
+        <label
+          >Угол обзора<output></output
+          ><input id="fov" type="range" min="65" max="110"
+        /></label>
+        <label
+          >Громкость<output></output
+          ><input id="vol" type="range" min="0" max="100"
+        /></label>
+        <label
+          >Качество графики<select id="quality">
+            <option value="0.7">Низкое</option>
+            <option value="1">Среднее</option>
+            <option value="1.5">Высокое</option>
+          </select></label
+        >
+      </article>
+      <article id="controls">
+        <h2>УПРАВЛЕНИЕ</h2>
+        <p>Движение <kbd>W A S D</kbd></p>
+        <p>Обзор <kbd>Мышь</kbd></p>
+        <p>Огонь <kbd>ЛКМ</kbd></p>
+        <p>Автопрыжок <kbd>Пробел</kbd></p>
+        <p>Ракетница / импульсная винтовка <kbd>1 / 2</kbd></p>
+        <p>Смена оружия <kbd>Колесо</kbd></p>
+        <p>Счёт <kbd>Tab</kbd></p>
+        <p>Пауза <kbd>Esc</kbd></p>
+        <aside>
+          Для ракетного прыжка выстрели в пол в момент прыжка. Взрыв наносит
+          урон и тебе.
+        </aside>
+      </article>
+      <article id="results">
+        <h2></h2>
+        <div></div>
+      </article>
+      <button id="done">НАЗАД</button>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
